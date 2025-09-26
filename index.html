@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sistema de Previsão de Enchentes — Design Aprimorado e Acessível</title>
+<link rel="stylesheet" href="style.css"> 
+
+<link href="https://api.tiles.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.tiles.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.js"></script>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<a href="#maincontent" class="skip-link">Pular para o conteúdo</a>
+
+<header role="banner" class="card header-main">
+    <div class="header-info">
+        <h1 id="site-title">Sistema de Previsão de Enchentes</h1>
+        <p id="tagline">Protótipo acessível — informações de enchente, alertas e previsões</p>
+    </div>
+    
+    <div class="controls accessibility-controls">
+        <button id="btn-contrast" aria-pressed="false" title="Alternar Alto Contraste"><i class="fas fa-adjust"></i> Contraste</button>
+        <button id="btn-font" aria-pressed="false" title="Aumentar Fonte"><i class="fas fa-font"></i> Fonte</button>
+        <button id="btn-spacing" aria-pressed="false" title="Aumentar Espaçamento"><i class="fas fa-text-height"></i> Espaçamento</button>
+        <button id="btn-speak" title="Ler em voz alta (conteúdo)"><i class="fas fa-volume-up"></i> Ler em voz alta</button>
+        </div>
+</header>
+
+<main id="maincontent" role="main">
+    <div class="grid-main">
+        <section class="card forecast-panel" aria-labelledby="forecast-title">
+            <h2 id="forecast-title"><i class="fas fa-cloud-showers-heavy"></i> Painel de Previsão</h2>
+            <p>Insira dados de chuva estimada, nível do rio e capacidade de drenagem para calcular o risco.</p>
+
+            <form id="forecast-form" aria-describedby="form-desc">
+                <div id="form-desc" class="sr-only">Formulário de previsão: insira chuva (mm/h), nível do rio (m) e capacidade de drenagem (1-10).</div>
+                
+                <div class="form-group">
+                    <label for="rain"><i class="fas fa-tint"></i> Chuva estimada (mm/h)</label>
+                    <input id="rain" name="rain" type="number" min="0" step="0.1" value="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="river"><i class="fas fa-water"></i> Nível do rio (m)</label>
+                    <input id="river" name="river" type="number" min="0" step="0.01" value="2.5" required>
+                </div>
+                
+                <div class="form-group range-group">
+                    <label for="drainage"><i class="fas fa-city"></i> Capacidade de drenagem (1-10)</label>
+                    <input id="drainage" name="drainage" type="range" min="1" max="10" value="5">
+                    <span id="drainage-value">5</span>
+                </div>
+
+                <button type="submit" id="calc"><i class="fas fa-calculator"></i> Calcular Risco</button>
+            </form>
+        </section>
+
+        <section class="card alerts-panel" aria-labelledby="alerts-title">
+            <h2 id="alerts-title"><i class="fas fa-exclamation-triangle"></i> Risco e Alertas</h2>
+            
+            <div id="risk-display" class="risk-display">
+                <p>Calcule o risco para ver o resultado aqui.</p>
+            </div>
+
+            <h3>Alertas Detalhados</h3>
+            <ul id="alerts" class="alerts" aria-live="polite" aria-atomic="true">
+                <li>Nenhum alerta no momento.</li>
+            </ul>
+        </section>
+
+        <section class="card map-panel" aria-labelledby="map-title">
+            <h2 id="map-title"><i class="fas fa-map-marked-alt"></i> Mapa</h2>
+            <div id="map" class="map"></div>
+        </section>
+
+        <aside class="card importance-panel" aria-labelledby="tools-title">
+            <h2 id="tools-title"><i class="fas fa-info-circle"></i> Importância do Sistema</h2>
+            <ul>
+                <li>Permite alertar a população sobre riscos iminentes de enchente.</li>
+                <li>Auxilia órgãos públicos e equipes de emergência a se prepararem com antecedência.</li>
+                <li>Contribui para a redução de danos materiais e prevenção de acidentes.</li>
+                <li>Fornece dados e previsões para planejamento urbano e gestão de recursos hídricos.</li>
+            </ul>
+        </aside>
+    </div>
+</main>
+
+<footer role="contentinfo">
+    <small>Protótipo funcional com VLibras e Mapbox integrado. Desenvolvido para Atividade Prática Avaliativa.</small>
+</footer>
+
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper></div>
+</div>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
